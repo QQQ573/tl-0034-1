@@ -1,7 +1,7 @@
 <template>
   <div
     class="store-card card"
-    :class="{ 'card-alert': hasAlert, 'card-top': hasAlert }"
+    :class="{ 'card-alert': showAlertHighlight, 'card-top': showAlertHighlight }"
   >
     <div class="card-header">
       <div class="store-info">
@@ -218,6 +218,8 @@ const queueCounts = computed(() => {
 const isPendingOverloaded = computed(() => {
   return queueCounts.value.pendingDetection > threshold.value
 })
+
+const showAlertHighlight = computed(() => hasAlert.value || isPendingOverloaded.value)
 
 const recentPendingHistory = computed(() => {
   const history = stats.value?.queueHistory || []

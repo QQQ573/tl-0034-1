@@ -26,6 +26,7 @@ export const useDashboardStore = defineStore('dashboard', () => {
   const alertModalVisible = ref(false)
   const alertModalStoreId = ref<string | null>(null)
   const lastSyncTime = ref('')
+  const dismissedStoreIds = ref<string[]>([])
 
   function loadData() {
     workOrders.value = generateWorkOrders(stores.value, filters.value.date)
@@ -41,7 +42,7 @@ export const useDashboardStore = defineStore('dashboard', () => {
       const recentSnapshots = stat.queueHistory.slice(-3)
       const allOverThreshold = recentSnapshots.every(s => s.pendingDetection > threshold)
 
-      if (allOverThreshold) {
+      if (allOverThreshold && !dismissedStoreIds.value.includes(stat.storeId)) {
         const existing = alerts.value.find(a =>
           a.storeId === stat.storeId && a.alertType === 'queue_overload' && !a.dismissed
         )
@@ -58,7 +59,9 @@ export const useDashboardStore = defineStore('dashboard', () => {
         }
       }
     })
-    alerts.value = [...alerts.value.filter(a => a.dismissed), ...newAlerts]
+    const existingDismissed = alerts.value.filter(a => a.dismissed)
+    const existingActive = alerts.value.filter(a => !a.dismissed && !dismissedStoreIds.value.includes(a.storeId))
+    alerts.value = [...existingDismissed, ...existingActive, ...newAlerts]
   }
 
   function dismissAlert(storeId: string, reason: string) {
@@ -68,13 +71,18 @@ export const useDashboardStore = defineStore('dashboard', () => {
       alert.dismissedReason = reason
       alert.dismissedAt = new Date().toISOString()
     }
+    if (!dismissedStoreIds.value.includes(storeId)) {
+      dismissedStoreIds.value.push(storeId)
+    }
   }
 
   function hasActiveAlert(storeId: string): boolean {
+    if (dismissedStoreIds.value.includes(storeId)) return false
     return alerts.value.some(a => a.storeId === storeId && !a.dismissed)
   }
 
   function getStoreAlert(storeId: string): StoreAlert | undefined {
+    if (dismissedStoreIds.value.includes(storeId)) return undefined
     return alerts.value.find(a => a.storeId === storeId && !a.dismissed)
   }
 
@@ -165,8 +173,10 @@ export const useDashboardStore = defineStore('dashboard', () => {
     return {
       totalOrders: allStats.reduce((s, x) => s + x.totalOrders, 0),
       completedOrders: allStats.reduce((s, x) => s + x.completedOrders, 0),
-      overdueOrders: allStats.reduce((s, x) => s + x.overdueOrders, 0),
-      alertStores: stores.value.filter(s => hasActiveAlert(s.id) && filters.value.storeIds.includes(s.id)).length
+      overdueOrders: overdueOrders.value.length,
+      alertStores: stores.value.filter(s =>
+        filters.value.storeIds.includes(s.id) && hasActiveAlert(s.id)
+      ).length
     }
   })
 
