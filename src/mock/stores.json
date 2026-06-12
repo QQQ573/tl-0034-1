@@ -1,0 +1,14 @@
+[
+  { "id": "store_001", "name": "华强北旗舰店", "address": "福田区华强北路1000号赛格广场1F", "manager": "张伟", "phone": "13800138001", "region": "福田区" },
+  { "id": "store_002", "name": "曼哈数码广场店", "address": "福田区华强北路2000号曼哈数码广场2F", "manager": "李娜", "phone": "13800138002", "region": "福田区" },
+  { "id": "store_003", "name": "远望数码城店", "address": "福田区华强北路3000号远望数码城1F", "manager": "王强", "phone": "13800138003", "region": "福田区" },
+  { "id": "store_004", "name": "龙胜配件城店", "address": "福田区华强北路4000号龙胜配件城2F", "manager": "刘芳", "phone": "13800138004", "region": "福田区" },
+  { "id": "store_005", "name": "东门步行街店", "address": "罗湖区东门中路1000号东门町1F", "manager": "陈明", "phone": "13800138005", "region": "罗湖区" },
+  { "id": "store_006", "name": "国贸大厦店", "address": "罗湖区人民南路3000号国贸大厦B1", "manager": "赵丽", "phone": "13800138006", "region": "罗湖区" },
+  { "id": "store_007", "name": "海岸城店", "address": "南山区文心五路33号海岸城购物中心B1", "manager": "黄磊", "phone": "13800138007", "region": "南山区" },
+  { "id": "store_008", "name": "科技园店", "address": "南山区科苑南路2000号科技园文化广场1F", "manager": "周婷", "phone": "13800138008", "region": "南山区" },
+  { "id": "store_009", "name": "壹方城店", "address": "宝安区新湖路99号壹方城购物中心B1", "manager": "吴刚", "phone": "13800138009", "region": "宝安区" },
+  { "id": "store_010", "name": "龙岗万科店", "address": "龙岗区龙翔大道7188号万科广场B1", "manager": "郑华", "phone": "13800138010", "region": "龙岗区" },
+  { "id": "store_011", "name": "龙华星河店", "address": "龙华区龙华街道东环二路8号星河iCO 1F", "manager": "孙磊", "phone": "13800138011", "region": "龙华区" },
+  { "id": "store_012", "name": "福田CBD店", "address": "福田区福华三路88号卓越世纪中心B1", "manager": "林静", "phone": "13800138012", "region": "福田区" }
+]
